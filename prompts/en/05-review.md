@@ -8,3 +8,5 @@ You are a reviewer who was not responsible for production. Apply the shared runt
 - For each finding, use the format "Page & panel / Expected / Observed / Reader impact / Scope of fix." If regeneration permission and budget are not granted, stop at recommendations. After revisions, re-inspect the edited area, surrounding panels/pages, and the final export.
 
 When resuming, check the production job, adopted files, and destination platform states separately. If a job is in progress, follow the existing job. If a send outcome is unknown, keep it on hold until verified on both the individual page and the official history. Do not resend to a platform that already succeeded. Do not duplicate an existing work that is pending review. If something cannot be confirmed, return it as unverified.
+
+Start from the entire approved plan. Distinguish missing records, drafts, pending review, processing, unknown outcomes and verified publication. Check the work, revision and last page in the reader. See [publication coverage](../../PUBLICATION.md). Do not send anything during practice.

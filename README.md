@@ -16,14 +16,15 @@ Suppose the process stops just after the 9 a.m. comic is finished. If you ask an
 | AIに頼んでみる / Try the prompts | [日本語](prompts/00-start.md) · [English](prompts/en/00-start.md) |
 | 実際の作画を試す / Draw a page | [Web版 / Web app](https://furuyan1234.github.io/nano-banana-pro/) · [アプリのソース / App source](https://github.com/FURUYAN1234/nano-banana-pro) |
 | 外部連携の前に / Before connecting a service | [権利・規約・個人情報 / Rights, terms and privacy](SERVICES.md) |
+| 掲載先の漏れを調べる / Find missing destinations | [読切と連載の照合手順 / Check publication coverage](PUBLICATION.md) · [送信なしの検査 / Offline check](check-publication.mjs) |
 
 [![四コマアプリのコードを読む](assets/app-source.png)](https://github.com/FURUYAN1234/nano-banana-pro)
 
 [![漫画制作の自動化を試す・解説記事](assets/auto-guide.png)](https://note.com/happy_duck780/n/na9226408eb41)
 
-**ここで動くのは1枠の記録と再実行の判定です。** 画像生成、API通信、課金、スケジュール登録、SNS投稿、審査申請、販売は実行しません。実制作には自分の環境と許諾が必要です。
+**1枠の記録と再実行の判定、掲載先の照合をオフラインで試せます。** 画像生成、API通信、課金、スケジュール登録、SNS投稿、審査申請、販売は実行しません。実制作には自分の環境と許諾が必要です。
 
-**The demo records one local time slot and recognizes a repeat run.** It makes no network requests, generates no images, schedules no tasks and makes no purchases, posts, submissions or sales. You can try it without an AI account.
+**Try two offline exercises, one for repeat runs and another for missing publications.** Neither exercise makes network requests, generates images, schedules tasks or makes purchases, posts, submissions or sales. You can try it without an AI account.
 
 ## まず1分で試す / Quick start
 

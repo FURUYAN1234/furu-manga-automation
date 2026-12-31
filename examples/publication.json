@@ -1,0 +1,30 @@
+{
+  "work": "winter-01",
+  "revision": "v2",
+  "kind": "story",
+  "results": [
+    {
+      "work": "winter-01",
+      "revision": "v2",
+      "channel": "AI MANGA",
+      "state": "published",
+      "url": "https://example.org/work/winter-01",
+      "readerChecked": true,
+      "orderChecked": true,
+      "audienceChecked": true,
+      "aiDisclosureChecked": true
+    },
+    {
+      "work": "winter-01",
+      "revision": "v2",
+      "channel": "アルファポリス",
+      "state": "pending-review"
+    },
+    {
+      "work": "winter-01",
+      "revision": "v2",
+      "channel": "pixiv",
+      "state": "processing"
+    }
+  ]
+}

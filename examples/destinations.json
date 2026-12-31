@@ -1,0 +1,30 @@
+{
+  "example": true,
+  "sendAllowed": false,
+  "plans": {
+    "story": [
+      "X",
+      "Facebook",
+      "AI MANGA",
+      "MOOTOON",
+      "SAiSAiSAi",
+      "ジャンプルーキー！",
+      "pixiv",
+      "めちゃコミック クリエイターズ",
+      "アルファポリス",
+      "note",
+      "マンガノ"
+    ],
+    "news": [
+      "X",
+      "Facebook",
+      "AI MANGA",
+      "MOOTOON",
+      "ジャンプルーキー！",
+      "pixiv",
+      "めちゃコミック クリエイターズ",
+      "アルファポリス",
+      "note"
+    ]
+  }
+}
