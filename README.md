@@ -26,6 +26,28 @@ Suppose the process stops just after the 9 a.m. comic is finished. If you ask an
 
 **Try two offline exercises, one for repeat runs and another for missing publications.** Neither exercise makes network requests, generates images, schedules tasks or makes purchases, posts, submissions or sales. You can try it without an AI account.
 
+## ニュースが漫画になるまで / From news to a finished page
+
+12月31日の朝9時、AIが選んだのは、大きな鏡餅の下の二段をフォークリフトで運んだというニュースでした。では、家の鏡餅なら誰が運ぶのか。そこから生まれたのが『鏡餅の運搬担当』です。
+
+At 9 a.m. on December 31, the AI picked a news story about a forklift moving the bottom two tiers of a giant New Year rice cake. Who would move the much smaller one at home?
+
+[![完成漫画『鏡餅の運搬担当』。アカリが家の鏡餅の最上段を運ぶと名乗り出る。 / The finished comic, in Japanese. Akari volunteers to carry the top tier.](assets/kagami-mochi.jpg)](assets/kagami-mochi.jpg)
+
+この漫画の生成には、私が開発した漫画アプリ **Super FURU AI 4-koma System** を使いました。AIが台本を作り、コマ割りを決めて、カラーの1ページに仕上げます。下のボタンからWeb版と使い方を開けます。この漫画は生成作品のため、教材のMITライセンスの対象外です。
+
+I’m FURU, the developer of **Super FURU AI 4-koma System**. I used it to generate this comic. The AI writes the script, plans the panels and draws the page in color. The MIT license for this toolkit excludes the generated comic. The offline demo in this repository only shows how to record and resume work.
+
+[![漫画アプリを試す / Open the Super FURU AI 4-koma System web app](assets/app-web.png)](https://furuyan1234.github.io/nano-banana-pro/)
+
+[![四コマアプリの使い方 / Read the app guide in Japanese](assets/app-guide.png)](https://note.com/happy_duck780/n/ndf063558c1f5)
+
+<img src="assets/news-to-manga.png" width="620" alt="ニュースの事実確認、過去作との重複確認、台本、FURUの漫画アプリでの作画、査読と保存。題材がなければ休みます。">
+
+[制作の指示文](prompts/01-news.md)と[査読の手順](prompts/05-review.md)を公開しています。教材のデモで試せるのは、作業の記録と再開です。漫画の生成にはアプリを使います。
+
+Follow the [news comic prompt](prompts/en/01-news.md) and [review checklist](prompts/en/05-review.md). Check the facts, rule out repeated ideas, write a script, draw the page in the app, then review and save it. Skip the slot if no story fits.
+
 ## まず1分で試す / Quick start
 
 GitHubの「Code → Download ZIP」で取得し、全体を展開します。Node.js 22 が使えるターミナルで、demo.mjs が見えるフォルダーに移動してください。追加パッケージやAPIキーは不要です。
