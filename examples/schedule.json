@@ -1,0 +1,41 @@
+{
+  "example": true,
+  "enabled": false,
+  "timezone": "Asia/Tokyo",
+  "mode": "plan-only",
+  "budget": 0,
+  "sendAllowed": false,
+  "tasks": [
+    {
+      "name": "story",
+      "at": [
+        "05:00"
+      ],
+      "prompt": "prompts/02-story.md"
+    },
+    {
+      "name": "news",
+      "at": [
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00"
+      ],
+      "prompt": "prompts/01-news.md"
+    },
+    {
+      "name": "stickers",
+      "at": [
+        "09:00"
+      ],
+      "prompt": "prompts/03-stickers.md",
+      "whenFirstSolo": "prompts/04-goods.md"
+    }
+  ]
+}

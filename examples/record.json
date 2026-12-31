@@ -1,0 +1,21 @@
+{
+  "example": true,
+  "slot": "2030-04-01T09:00:00+09:00",
+  "work": "rain-01",
+  "event": "架空の商店街の傘まつり",
+  "punchline": "逆さまの傘は迷子の子猫の乗り物だった",
+  "stage": "reviewed",
+  "adopted": "rain-01-v2.png",
+  "destinations": [
+    {
+      "channel": "A",
+      "state": "published"
+    },
+    {
+      "channel": "B",
+      "state": "unknown"
+    }
+  ],
+  "rights": "exercise-only",
+  "sendAllowed": false
+}
