@@ -1,5 +1,26 @@
 # FURU Manga Automation / AI漫画制作の自動化
 
+## Sample JSON files / サンプルJSONはここから
+
+**First exercise / 最初の練習に使う2つのファイル**
+
+| File / ファイル | What to check / 見るところ |
+| --- | --- |
+| **[record.json](examples/record.json)** | Production history. See where the previous run stopped. / 架空の制作履歴。同じ時間の漫画を再開するとき、どこまで終わっているかを確認します。 |
+| **[schedule.json](examples/schedule.json)** | Timetable. See when each task starts. / 制作の時刻表。どの作業が何時に始まるかを読み取ります。 |
+
+Paste the [starting prompt](prompts/en/00-start.md) and the contents of both files into your chat. / チャットで試すときは、[開始プロンプト](prompts/00-start.md)と上の2つのファイルの中身を一緒に貼ってください。
+
+**[All 7 examples / サンプル全7件を見る](examples/)** · [Download ZIP / まとめてダウンロード](https://github.com/FURUYAN1234/furu-manga-automation/archive/refs/heads/main.zip)
+
+After extracting the ZIP, open / ZIPを展開したら、次の順に開きます。
+
+**`furu-manga-automation-main` → `examples`**
+
+The sample schedule cannot be imported into T3 Code. / 時刻表は練習用の見本です。T3 Codeに直接取り込むことはできません。
+
+## About this toolkit / この教材について
+
 作者のFURUです。**私が毎日の漫画制作で使う手順を、皆さんのパソコンでも試せるようにまとめました。** 定時のニュース漫画、1日1本の読み切り、過去作のキャラクターを使ったLINEスタンプやグッズを、AIと一緒に作っています。
 
 朝9時の漫画を描き終えた直後に、処理が止まったとします。もう一度「9時の分をお願い」と頼んだら、AIは同じ漫画を描き直すでしょうか。私がこのリポジトリで一番伝えたいのは、**次のAIが続きから始められるように、何を記録するか**です。
