@@ -1,0 +1,37 @@
+{
+  "job": {
+    "work": "umbrella-09",
+    "stopped": false,
+    "delivery": "unsent",
+    "checks": [
+      {
+        "id": "art",
+        "rule": "One open umbrella in panel 4",
+        "input": "page-02"
+      },
+      {
+        "id": "caption",
+        "rule": "Do not reveal the punchline",
+        "input": "What made the rain stop?"
+      }
+    ]
+  },
+  "history": [
+    {
+      "work": "umbrella-09",
+      "id": "art",
+      "rule": "One open umbrella in panel 4",
+      "input": "page-02",
+      "pass": true,
+      "proof": "panel-4-review"
+    },
+    {
+      "work": "umbrella-09",
+      "id": "caption",
+      "rule": "Mention the weather",
+      "input": "The umbrella stopped the rain.",
+      "pass": true,
+      "proof": "first-read"
+    }
+  ]
+}

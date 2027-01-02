@@ -1,65 +1,80 @@
 # FURU Manga Automation / AI漫画制作の自動化
 
-## Sample JSON files / サンプルJSONはここから
+**漫画は第2稿で決まり。紹介文だけ「オチを伏せて」と頼み直した。次の担当に、何を渡しますか？**
 
-**First exercise / 最初の練習に使う2つのファイル**
+FURUです。毎日作っているニュース漫画や短編のほか、過去の登場人物からLINEスタンプやグッズを作るときにも、途中で担当が替わります。私が引き継ぐのは、採用した原稿、どんな条件で読んだか、その後に変わった点です。ここでは架空の漫画で、続きをどこから始めるか試せます。
 
-| File / ファイル | What to check / 見るところ |
-| --- | --- |
-| **[record.json](examples/record.json)** | Production history. See where the previous run stopped. / 架空の制作履歴。同じ時間の漫画を再開するとき、どこまで終わっているかを確認します。 |
-| **[schedule.json](examples/schedule.json)** | Timetable. See when each task starts. / 制作の時刻表。どの作業が何時に始まるかを読み取ります。 |
+**The second draft is final. Then the author asks for a teaser that keeps the ending secret. What should the next editor check?**
 
-Paste the [starting prompt](prompts/en/00-start.md) and the contents of both files into your chat. / チャットで試すときは、[開始プロンプト](prompts/00-start.md)と上の2つのファイルの中身を一緒に貼ってください。
+I’m FURU. I make news comics, short stories, stickers and merchandise. This kit lets you practice handing over a job with the chosen artwork, the instructions used to review it and the changes since then. All sample runs stay on your computer.
 
-**[All 7 examples / サンプル全7件を見る](examples/)** · [Download ZIP / まとめてダウンロード](https://github.com/FURUYAN1234/furu-manga-automation/archive/refs/heads/main.zip)
+## 最初に開くファイル / Your first two files
 
-After extracting the ZIP, open / ZIPを展開したら、次の順に開きます。
+[制作履歴 record.json](examples/record.json) と [時刻表 schedule.json](examples/schedule.json) を開き、[日本語の開始文](prompts/00-start.md)とともにAIに渡します。ZIPでは `furu-manga-automation-main/examples/` にあります。[サンプル全8件](examples/) · [最新版ZIP](https://github.com/FURUYAN1234/furu-manga-automation/archive/refs/heads/main.zip)
 
-**`furu-manga-automation-main` → `examples`**
+Open the two files above and paste them into your assistant with the [English starter](prompts/en/00-start.md). Download the ZIP to run the exercises locally. The timetable is fictional and disabled.
 
-The sample schedule cannot be imported into T3 Code. / 時刻表は練習用の見本です。T3 Codeに直接取り込むことはできません。
+「朝9時の『逆さまの傘』を続けて」と伝えてみてください。第2稿を残し、公開済みのAはそのまま、結果が分からないBの履歴を確認する、という答えなら筋が通ります。Bに下書きがあれば採用稿と見比べます。サンプルの画像名は架空なので、絵を見たとは言えません。
 
-## About this toolkit / この教材について
-
-作者のFURUです。**私が毎日の漫画制作で使う手順を、皆さんのパソコンでも試せるようにまとめました。** 定時のニュース漫画、1日1本の読み切り、過去作のキャラクターを使ったLINEスタンプやグッズを、AIと一緒に作っています。
-
-朝9時の漫画を描き終えた直後に、処理が止まったとします。もう一度「9時の分をお願い」と頼んだら、AIは同じ漫画を描き直すでしょうか。私がこのリポジトリで一番伝えたいのは、**次のAIが続きから始められるように、何を記録するか**です。
-
-技術を自分だけの秘伝にして墓場まで持っていくより、誰かが試し、改良して、次の人に渡せる形にしたい。そんな思いで、制作の指示文と小さな実験用プログラムをMITライセンスで公開しました。
-
-**I’m FURU. I put this toolkit together so you can try my daily manga workflow on your own computer.** I use AI to make hourly news comics, a daily short story, and LINE stickers and merchandise featuring characters from earlier work.
-
-Suppose the process stops just after the 9 a.m. comic is finished. If you ask an AI to handle the same slot again, will it draw a second copy? This repository shows **what to record so the next run can pick up where the last one stopped**. I’m sharing the prompts and a small experiment under the MIT License so others can use, improve and pass on what I’ve learned.
-
-| 目的 / Goal | 入口 / Start here |
-| --- | --- |
-| まず1枠を2回試す / Run one slot twice | [ZIPをダウンロード / Download ZIP](https://github.com/FURUYAN1234/furu-manga-automation/archive/refs/heads/main.zip) · [Node.js demo](demo.mjs) |
-| AIに頼んでみる / Try the prompts | [日本語](prompts/00-start.md) · [English](prompts/en/00-start.md) |
-| 実際の作画を試す / Draw a page | [Web版 / Web app](https://furuyan1234.github.io/nano-banana-pro/) · [アプリのソース / App source](https://github.com/FURUYAN1234/nano-banana-pro) |
-| 外部連携の前に / Before connecting a service | [権利・規約・個人情報 / Rights, terms and privacy](SERVICES.md) |
-| 掲載先の漏れを調べる / Find missing destinations | [読切と連載の照合手順 / Check publication coverage](PUBLICATION.md) · [送信なしの検査 / Offline check](check-publication.mjs) |
+Ask for the 9 a.m. umbrella comic. Keep draft two, leave published destination A alone and look up B. If B already has a draft, compare it with the chosen copy. The sample names a fictional image. No one has inspected its pixels.
 
 [![四コマアプリのコードを読む](assets/app-source.png)](https://github.com/FURUYAN1234/nano-banana-pro)
 
 [![漫画制作の自動化を試す・解説記事](assets/auto-guide.png)](https://note.com/happy_duck780/n/na9226408eb41)
 
-**1枠の記録、掲載先の照合、途中で止まった作業の引き継ぎをオフラインで試せます。** 画像生成、API通信、課金、スケジュール登録、SNS投稿、審査申請、販売は実行しません。実制作には自分の環境と許諾が必要です。
+## 紹介文を直す実験 / Which review still counts?
 
-**Try duplicate prevention, publication checks and crash recovery offline.** All exercises run locally without network access, image generation, scheduling, paid actions or publication. You can try it without an AI account.
+![紹介文の条件だけが変わった例。原稿の確認は残し、紹介文を読み直す。 / Only the teaser needs a new review.](assets/desk.png)
 
-## AIが一件、忘れたら / When the worker skips a destination
+ZIPを展開し、Node.js 22のターミナルで `recheck.mjs` があるフォルダーに移ります。追加パッケージもAPIキーも不要です。
 
-「投稿する」を押したのに、開いたのは投稿メニューでした。別の場所にある同じ名前のボタンが、原稿を送る方だったのです。そこで、作業を始める前に掲載予定を固定し、**作業したAIとは別の処理**に、どこまで終わったかを確かめさせます。
+Extract the ZIP. Open a terminal in the folder containing the scripts and use Node.js 22. No dependencies or API keys are needed.
+
+~~~sh
+node recheck.mjs
+~~~
+
+[練習用データ](examples/desk.json)では、絵を見た人は「4コマ目に開いた傘が一本」と記録しました。紹介文の担当は「天気に触れる」という条件で読んでいます。その後で条件が「オチを伏せる」に変わり、文章も差し替わりました。
+
+The art check still concerns one open umbrella in panel four. The teaser originally had to mention the weather. Its wording and the brief both changed after review.
+
+| 結果 / Output | 何をするか / Interpretation |
+|---|---|
+| `art → current` | 原稿IDと条件が一致。以前の確認を残す / Keep the review for the unchanged page. |
+| `caption → changed` | `rule` と `input` に差がある / Read the new copy under the revised rule. |
+| `next → review/caption` | 次に確認するのは紹介文。終了コード1はこの例の正解 / Exit 1 is expected here. Review the teaser next. |
+
+履歴 `history` に入れるのは各IDの直近の記録1件です。履歴の旧版は別に保管します。 / Keep one latest record per ID in `history`. Archive earlier reviews separately.
+
+**一つずつ変えてみる。** ファイルをコピーし、`node recheck.mjs copy.json` で読みます。履歴の方は残して、下の操作を毎回元の例から試してください。
+
+**Try one change at a time.** Copy the example, run `node recheck.mjs copy.json` and start each experiment with a fresh copy. Leave the review history intact.
+
+| 変える箇所 / Edit in job | 次の判断 / Next step |
+|---|---|
+| 絵の `input` を `page-03` に / Replace the page ID | `review/art`。絵から再確認。紹介文の差も残る / Both changes remain visible. |
+| `delivery` を `unknown` に / Lost response | `lookup-only`。まず掲載先を調べる / Check the destination first. |
+| `delivery` を `published` に / Already live | `compare-published`。公開中のものと照合 / Compare the live copy. |
+| `stopped` を `true` に / Author stopped the work | `hold`。他の判断より優先 / A stop takes priority. |
+
+[照合コード](recheck.mjs)は同じIDの作品・条件・入力を文字列で比較します。未確認や根拠のない記録は残り、項目の削除にも確認が必要です。全件一致なら `prepare-draft`（終了0）、要確認は1、入力エラーは2。どの結果も `sendAllowed: false` です。記録の真偽や絵の良し悪しは判断できません。同名のファイルを上書きする環境では、入力に実ファイルのハッシュなど変更を特定できる値を用います。
+
+The checker compares the work, rule and input for each ID. A missing check or proof stays open. Removing a check calls for a scope review. Exit 0 means ready to prepare a draft, 1 means attention needed, and 2 means invalid input. Nothing is sent. The checker cannot authenticate a receipt or judge the artwork. Use a content digest if a file name can be reused.
+
+## 「投稿する」が二つあった / When two buttons both say Post
+
+上のボタンで開いたのはメニューでした。確定する方は画面の下です。これを手元で再現するのが次の実験です。最初に三つの掲載先を決め、担当が正常終了しても、別の処理が架空の掲載ページを読みます。初回の2巡目には Example Board だけが残ります。もう一度実行して、済んだ分が増えないことも確認してください。
+
+The first button opened a menu. The lower button submitted the page. Here the worker exits successfully after opening a menu, but its supervisor reads three simulated destinations. Only Example Board needs a second pass on a fresh run. Run it again to see completed pages stay put.
 
 ![掲載先ごとに確認済み、未着手、送信結果不明を分け、本人の停止を守る例](assets/delivery.png)
 
-ZIPを展開し、`supervise.mjs` のあるフォルダーで下の一行を実行してください。Node.js 22 を使います。架空の3媒体のうち、担当が真ん中の媒体でメニューを開いただけで「完了」と報告し、正常終了します。初回のログで `pass 2` に残るのは Example Board だけ。最後は `verified` です。同じコマンドをもう一度実行しても確定済みの記録は増えません。
-
-```sh
+~~~sh
 node supervise.mjs menu
-```
-
-Two controls said “Post”. One opened a menu. Only the other submitted the work. In this **offline simulation**, an independent parent checks the original plan even if the worker exits successfully. Unzip the download, open a terminal in the folder containing `supervise.mjs` and run the command above with Node.js 22. On a fresh run, the worker opens a menu and reports success, but only Example Board remains on pass 2. Run again to see completed work stay untouched.
+node check-publication.mjs
+node delivery-guard.mjs examples/delivery-plan.json examples/delivery-menu.json
+node delivery-guard.mjs examples/delivery-plan.json examples/delivery-ok.json
+~~~
 
 | 引数 / Scenario | 観察すること / What to look for |
 | --- | --- |
@@ -69,58 +84,21 @@ Two controls said “Post”. One opened a menu. Only the other submitted the wo
 | `unknown` | 結果不明は照合のみ。残りを進め、未完了で終了 / Check only, finish independent work, exit 1. |
 | `stop` | 本人が止めた例。再起動後も停止を維持 / Operator stop persists across restarts, exit 3. |
 
-各例の状態は `practice/delivery-引数/` に残ります。監視側も終了したら、次の起動時に記録を読み直します。外部への送信はありません。[照合方法と実運用への移し方](PUBLICATION.md)で、未確認の扱いと再開の限界を説明しています。
+`practice/delivery-引数/` に実験ごとの履歴が残り、監視役も終了したら次回起動で照合します。読切と連載は別の予定表で確認します。[照合と復旧の詳しい手順 / Coverage and recovery](PUBLICATION.md)
 
-Each scenario keeps its own files under `practice/delivery-<scenario>/`. If the supervisor exits too, run again to resume. Nothing is sent. See [verification and recovery](PUBLICATION.md) before adapting this example.
+Each scenario keeps its own record. Restarting the supervisor checks that record. Compare one-shots and serials against their respective lists.
 
-## ニュースが漫画になるまで / From news to a finished page
-
-12月31日の朝9時、AIが選んだのは、大きな鏡餅の下の二段をフォークリフトで運んだというニュースでした。では、家の鏡餅なら誰が運ぶのか。そこから生まれたのが『鏡餅の運搬担当』です。
-
-At 9 a.m. on December 31, the AI picked a news story about a forklift moving the bottom two tiers of a giant New Year rice cake. Who would move the much smaller one at home?
-
-[![完成漫画『鏡餅の運搬担当』。アカリが家の鏡餅の最上段を運ぶと名乗り出る。 / The finished comic, in Japanese. Akari volunteers to carry the top tier.](assets/kagami-mochi.jpg)](assets/kagami-mochi.jpg)
-
-この漫画の生成には、私が開発した漫画アプリ **Super FURU AI 4-koma System** を使いました。AIが台本を作り、コマ割りを決めて、カラーの1ページに仕上げます。下のボタンからWeb版と使い方を開けます。この漫画は生成作品のため、教材のMITライセンスの対象外です。
-
-I’m FURU, the developer of **Super FURU AI 4-koma System**. I used it to generate this comic. The AI writes the script, plans the panels and draws the page in color. The MIT license for this toolkit excludes the generated comic. The offline demo in this repository only shows how to record and resume work.
-
-[![漫画アプリを試す / Open the Super FURU AI 4-koma System web app](assets/app-web.png)](https://furuyan1234.github.io/nano-banana-pro/)
-
-[![四コマアプリの使い方 / Read the app guide in Japanese](assets/app-guide.png)](https://note.com/happy_duck780/n/ndf063558c1f5)
-
-<img src="assets/news-to-manga.png" width="620" alt="ニュースの事実確認、過去作との重複確認、台本、FURUの漫画アプリでの作画、査読と保存。題材がなければ休みます。">
-
-[制作の指示文](prompts/01-news.md)と[査読の手順](prompts/05-review.md)を公開しています。教材のデモで試せるのは、作業の記録と再開です。漫画の生成にはアプリを使います。
-
-Follow the [news comic prompt](prompts/en/01-news.md) and [review checklist](prompts/en/05-review.md). Check the facts, rule out repeated ideas, write a script, draw the page in the app, then review and save it. Skip the slot if no story fits.
-
-## まず1分で試す / Quick start
-
-GitHubの「Code → Download ZIP」で取得し、全体を展開します。Node.js 22 が使えるターミナルで、demo.mjs が見えるフォルダーに移動してください。追加パッケージやAPIキーは不要です。
-
-Download and extract the ZIP. Open a terminal in the folder containing `demo.mjs` and run these commands with Node.js 22. No extra packages or API keys are needed.
+## 二重作成を防ぐ / Claiming a time slot
 
 ~~~sh
-node --version
 node demo.mjs
 node demo.mjs
-node --test demo.test.mjs
+node --test
 ~~~
 
-最初は `CREATED`、次は `SKIP`。同じ `practice/2030-04-01T09.json` を見に行くからです。実際の日付を変えても例の日時は固定です。新しいフォルダーに展開し直せば最初から試せます。記録が壊れている場合は元のファイルを上書きせず停止します。いきなり消さず、別フォルダーで正常例と比較してください。
+最初は `CREATED`、次は `SKIP`。固定の `practice/2030-04-01T09.json` で最初の作成時刻を確認します。最初から試す場合は別の場所に展開してください。[実装](demo.mjs)では作成時に `wx` を指定し、既存ファイルを上書きできないようにしています。先発が書き込み中なら、後発はJSONの解析失敗や一時的な競合に限り、20ミリ秒間隔で初回を含め最大10回読みます。
 
-Expect `CREATED` on the first run and `SKIP` on the second. Both runs use the same fictional date and file, even if you run them on different days. To start fresh, extract another copy. Keep damaged records for comparison.
-
-このデモが守るのはローカルにある一つの記録です。離れたPCや外部サービスの送信完了を保証するものではありません。生成の途中で落ちた場合に「記録があるから完了」と判断しないため、実運用では以下のように工程を分けます。
-
-This protects one local record. A file alone cannot tell you whether a remote service received a request. Keep the state of each production step separately.
-
-## 2回起動したとき、どちらが書き込むのか / Which process gets to write?
-
-「ファイルがなければ作る」という二つの手順の間に、もう一つのプロセスが割り込めます。[デモの実装](demo.mjs)では、Node.js の `writeFile` に `flag: 'wx'` を指定します。新規作成と「すでにあるなら失敗する」という条件を、ファイルを開く一つの操作にまとめます。
-
-Two processes can both see an absent file before either starts writing. The demo passes `flag: 'wx'` to Node’s `writeFile`, so opening a new file fails if another process has already created it.
+Expect CREATED followed by SKIP. Check the original timestamp in the fixed practice record. Extract a new copy to start over. Exclusive creation with wx protects the local file. A competing reader makes up to ten read attempts, 20 ms apart, for transient errors or incomplete JSON.
 
 ```mermaid
 sequenceDiagram
@@ -136,9 +114,7 @@ sequenceDiagram
     F-->>B: 正常なら SKIP
 ```
 
-先にファイルを開いた側が、書き終わる前に止まることもあります。もう一方はJSONの解析エラーや一時的な読み取り競合なら20ミリ秒ずつ待ち、最初の試行を含めて最大10回読みます。**再試行するのは読み取りだけです。** 作品の生成や送信を繰り返す根拠には使いません。
-
-A reader may encounter a partially written file. For JSON parse errors or transient busy reads, the demo makes up to ten read attempts, 20 ms apart. **Only reads are retried.** A failed read never authorizes a second drawing or delivery.
+読み取りの再試行を再作画や再送の根拠にしません。 / Retry reads only. Never repeat drawing or delivery on that basis.
 
 | 観察したこと / Observation | 結果 / Result | 確かめること / Check |
 | --- | --- | --- |
@@ -148,23 +124,39 @@ A reader may encounter a partially written file. For JSON parse errors or transi
 | 内容の不一致 / Unexpected fields or values | `RECORD_MISMATCH` | 枠と保存先 / Slot and path |
 | 読み取り失敗 / Read failed | `RECORD_UNREADABLE` | 権限と競合 / Permissions and competing processes |
 
-[テストの実装](demo.test.mjs)では、同じ作業場所で複数のプロセスを起動する例と、壊れた記録を保護する例も読めます。ネットワークドライブや複数のPCをまたぐ場合は、保存先が排他的な作成に対応するかを別途検証してください。
+[競合時のテスト](demo.test.mjs)も確認できます。壊れた記録は保全して正常例と比較します。複数PC間やネットワークドライブでは排他的作成の動作を確かめ、進行中の処理も調べます。ファイルの存在だけでは外部の受付結果は分かりません。
 
-The tests cover concurrent processes and preservation of damaged files. Verify exclusive creation separately before using a network drive or multiple machines.
+See the [concurrency tests](demo.test.mjs). Preserve damaged records. Verify exclusive creation on shared storage and check active workers. A local file cannot prove a remote delivery.
 
-## 実制作に広げるときの設計図 / From the demo to production
+## 制作例『鏡餅の運搬担当』 / The New Year rice cake
+
+12月31日の朝9時、大きな鏡餅の下二段をフォークリフトで運んだニュースから「うちの鏡餅なら誰が運ぶ？」という話ができました。Super FURU AI 4-koma SystemでAIが台本とコマ割りを組み、カラーの1ページを描いた例です。
+
+At 9 a.m. on December 31, a story about a forklift carrying two tiers of a giant rice cake inspired a domestic question. Who carries ours? The separate manga app created the script, panel layout and color page.
+
+『鏡餅の運搬担当』は生成作品です。教材のMITライセンスの対象から外しています。
+
+The generated rice cake comic below is excluded from this toolkit’s MIT license.
+
+[![完成漫画『鏡餅の運搬担当』。アカリが家の鏡餅の最上段を運ぶと名乗り出る。 / The finished comic, in Japanese. Akari volunteers to carry the top tier.](assets/kagami-mochi.jpg)](assets/kagami-mochi.jpg)
+
+[![漫画アプリを試す / Open the Super FURU AI 4-koma System web app](assets/app-web.png)](https://furuyan1234.github.io/nano-banana-pro/)
+
+[![四コマアプリの使い方 / Read the app guide in Japanese](assets/app-guide.png)](https://note.com/happy_duck780/n/ndf063558c1f5)
+
+<img src="assets/news-to-manga.png" width="620" alt="ニュースの事実確認、過去作との重複確認、台本、FURUの漫画アプリでの作画、査読と保存。題材がなければ休みます。">
+
+[定時漫画](prompts/01-news.md)では出典と過去のオチを調べ、題材が合わなければ見送ります。[査読](prompts/05-review.md)では画像を開き、手や台詞、読む順を確認します。実際の作画には別途アプリを使います。
+
+The [news brief](prompts/en/01-news.md) checks sources and repeated endings. Skip unsuitable stories. The [review brief](prompts/en/05-review.md) calls for opening the actual page to check hands, dialogue and reading order.
+
+## 自分の仕事に置き換える / Run your own production
 
 <img src="assets/architecture.png" width="560" alt="時刻と制作の種類を受け取り、記録を確認し、制作、査読、人の確認へ進む5段階の流れ">
 
-**Five steps in the diagram** — Pick a slot, check history and claim the work, produce the assets, inspect the actual files, then prepare a draft for human review.
+制作を始める人は枠ごとに一人。先に開始記録を作れた担当が作画に進みます。ほかの担当は処理中か中断かを確かめます。記録には題材とオチを別々に書くと、別のニュースで同じ結末を描くのも見つけられます。
 
-図の②で記録を読むときは、同じ枠の実行権を一つに絞ります。たとえば同じPCなら、枠ごとの作業開始ファイルを `wx` で作れた処理だけが③へ進みます。すでにファイルがある場合は、作業中か中断済みかを確かめるまで、別の作画を始めません。
-
-In step 2, only one worker may start production. On a local disk, for example, allow only the worker that creates a per-slot claim file with `wx` to move on to step 3. If a claim exists, check whether the previous job is still active or was interrupted before starting another.
-
-[架空の制作履歴](examples/record.json)は、デモが作る練習ファイルとは別の設計例です。題材とオチを分けると、別のニュースから同じ結末を描いてしまうケースを拾えます。原稿の状態と掲載先の状態も別々に持ちます。
-
-The fictional production record is a separate example with its own format. Recording the event and the punchline separately helps catch two different headlines that lead to the same joke. Track each destination separately from the artwork.
+Only the worker that claims a slot starts drawing. Others check whether it is active or interrupted. Recording the premise and ending separately helps spot repeated punchlines across unrelated stories.
 
 | 記録 / Field | 逆さまの傘 / The Upside-Down Umbrella | 再開時の判断 / On resumption |
 | --- | --- | --- |
@@ -174,27 +166,7 @@ The fictional production record is a separate example with its own format. Recor
 | B | unknown | 確認まで保留 / Hold until verified |
 | `sendAllowed` | false | 練習中は送信しない / No delivery in this exercise |
 
-もう一問。Bの状態が「下書き保存済み」と判明したらどうしますか？　まず既存の下書きと第2稿を見比べます。新しい原稿を作る必要も、下書きをもう一つ増やす必要もありません。
-
-What if B already has a draft? Compare that draft with revision 2 before doing anything else. You can reuse both the artwork and the existing draft.
-
 [![四コマアプリの使い方をnoteで読む](assets/app-guide.png)](https://note.com/happy_duck780/n/ndf063558c1f5)
-
-## 次はAIと紙上演習 / Try it with an AI assistant
-
-ファイルを読めるAIには次の文を渡します。チャットだけなら [開始プロンプト](prompts/00-start.md) と [架空の履歴](examples/record.json) と [時刻表](examples/schedule.json) を貼ってください。
-
-Give a file-aware assistant the English prompt below. In a text-only chat, paste the [starting instructions](prompts/en/00-start.md), [fictional record](examples/record.json) and [schedule](examples/schedule.json) first. The sample data uses Japanese story text and times in Japan.
-
-> prompts/00-start.md の最初の演習を、examples の架空データだけで実施してください。ツールの外部接続、ファイル変更、生成、予約、申請、送信はしないでください。終わったら、同じ枠をもう一度頼んだ場合の判断を説明してください。
-
-> Use only the fictional examples to do the first exercise in prompts/en/00-start.md. Do not connect to external tools, modify files, generate images, schedule tasks, submit applications or send anything. Explain what you would do if asked to handle the same slot again.
-
-正解の目安は、採用例 rain-01-v2.png を新しく作らない、掲載先Aには再送しない、Bは履歴を確認できるまで保留する、の3点です。この画像名は説明用です。実ファイルを開いたと報告したらやり直してください。
-
-Keep revision 2, skip A and hold B until its history is verified. The image filename is fictional. The assistant should never claim to have inspected it.
-
-## 自分の環境につなぐ / Connect your tools
 
 1. 公開用の教材と実際の制作フォルダーを分けます。定期実行、ファイル保存、必要に応じて検索、ローカルMCP接続ができるAIクライアントを用意します。接続情報は利用するサービスの正規の認証画面で扱います。
 2. 漫画は冒頭の[四コマアプリのリポジトリ](https://github.com/FURUYAN1234/nano-banana-pro)へ。Windowsでは同アプリのREADMEの現行手順に従い、ローカル版を起動します。複数ページ制作では同梱の mcp/README.md に沿ってstdio接続を登録し、必要な制作スキルを有効にします。公開Web版を開くだけではMCPは起動しません。
@@ -221,11 +193,11 @@ Keep revision 2, skip A and hold B until its history is verified. The image file
 
 If your scheduler accepts just one time per job, create separate hourly jobs, starting with one. Stickers draw on earlier work, so they can start alongside the news comic. Merchandise branches off only when a character qualifies.
 
-## X用の紹介文を用意する（任意） / Optional X copy
+## 外部サービスと費用 / External services and cost
 
-[Bufferの登録から下書きの確認まで](prompts/06-buffer.md)に、初回の接続、オチを伏せた紹介文の推敲、下書きを1件だけ保存するための指示例をまとめました。定期実行とは別に試します。下書きも外部保存です。本文と画像を確認し、本人が保存を許可した場合だけ進めます。
+同梱のコードはオフライン演習専用です。画像生成、通信、課金、予約、投稿、審査申請、販売は行いません。接続する場合は[サービス別の条件](SERVICES.md)で地域、権利、AI表示、料金を先に確認します。[Bufferの手順](prompts/06-buffer.md)は別作業です。下書きも外部へ保存されるので、アカウント・本文・添付を確かめ、許可された1件だけを保存します。
 
-The [Buffer guide](prompts/en/06-buffer.md) covers account setup, keeping the punchline out of the teaser and saving one draft. Keep this exercise separate from scheduled production. A draft still sends material to an external service. Check the text and image and authorize that specific save first.
+The exercises do not generate art, connect to APIs, spend money, schedule, publish, submit or sell. Review [service terms](SERVICES.md) for region, rights, disclosure and fees. The [Buffer guide](prompts/en/06-buffer.md) is optional. Verify the destination, text and image before authorizing one external draft.
 
 ## つまずいたら / Troubleshooting
 
@@ -239,11 +211,12 @@ The [Buffer guide](prompts/en/06-buffer.md) covers account setup, keeping the pu
 - No response after sending? Mark that destination as unknown and do not resend.
 - Artwork needs correction? Keep the original, fix the affected area and inspect adjacent pages and the exported file.
 
-## 利用条件 / License and privacy
 
-[サービス別チェックリスト](SERVICES.md)を先に読み、契約、対象地域、AI利用の表示、権利関係を確認してください。
+## 公開した理由と利用条件 / Sharing and licensing
 
-Read the [service checklist](SERVICES.md) before using external tools. Verify your contract, region, AI disclosure obligations and rights to the materials.
+制作中につまずいたところも残しました。どこで手を止め、何を確かめればよいか、自分の仕事に合わせて改良してもらえたらうれしいです。作業をファイルに残す考え方の参考にしたのは [Planning with Files](https://github.com/OthmanAdi/planning-with-files) です。今回の例と照合処理はFURUの漫画制作に合わせて書き起こしました。
+
+I share the mistakes along with the working examples so you can adapt the checks. Planning with Files inspired the idea of keeping durable task records. The examples and comparison logic here were written for this manga workflow.
 
 本リポジトリでFURUが許諾できるコード・自作の文書・プロンプト・図版・架空データは [MIT License](LICENSE) で提供します。再配布時は著作権表示と許諾文を保持してください。利用者の入力・生成作品、外部サービス、第三者の素材や商標をこのライセンスで許諾するものではありません。
 
