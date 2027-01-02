@@ -1,0 +1,59 @@
+{
+  "example": true,
+  "work": "sample-serial-01",
+  "revision": "r2",
+  "kind": "serial",
+  "results": [
+    {
+      "work": "sample-serial-01",
+      "revision": "r2",
+      "channel": "Example Comics",
+      "account": "sample-author",
+      "audience": "public",
+      "imageCount": 4,
+      "action": "submit",
+      "attempted": true,
+      "confirmed": true,
+      "state": "published",
+      "url": "https://comics.example.org/works/sample-serial-01",
+      "readerChecked": true,
+      "orderChecked": true,
+      "audienceChecked": true,
+      "aiDisclosureChecked": true
+    },
+    {
+      "work": "sample-serial-01",
+      "revision": "r2",
+      "channel": "Example Board",
+      "account": "sample-author",
+      "audience": "public",
+      "imageCount": 4,
+      "action": "menu",
+      "attempted": true,
+      "confirmed": false,
+      "state": "draft",
+      "url": "",
+      "readerChecked": false,
+      "orderChecked": false,
+      "audienceChecked": false,
+      "aiDisclosureChecked": false
+    },
+    {
+      "work": "sample-serial-01",
+      "revision": "r2",
+      "channel": "Example Feed",
+      "account": "sample-author",
+      "audience": "followers",
+      "imageCount": 1,
+      "action": "click",
+      "attempted": true,
+      "confirmed": false,
+      "state": "draft",
+      "url": "",
+      "readerChecked": false,
+      "orderChecked": false,
+      "audienceChecked": false,
+      "aiDisclosureChecked": false
+    }
+  ]
+}

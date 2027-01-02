@@ -22,9 +22,35 @@ Suppose the process stops just after the 9 a.m. comic is finished. If you ask an
 
 [![漫画制作の自動化を試す・解説記事](assets/auto-guide.png)](https://note.com/happy_duck780/n/na9226408eb41)
 
-**1枠の記録と再実行の判定、掲載先の照合をオフラインで試せます。** 画像生成、API通信、課金、スケジュール登録、SNS投稿、審査申請、販売は実行しません。実制作には自分の環境と許諾が必要です。
+**1枠の記録、掲載先の照合、途中で止まった作業の引き継ぎをオフラインで試せます。** 画像生成、API通信、課金、スケジュール登録、SNS投稿、審査申請、販売は実行しません。実制作には自分の環境と許諾が必要です。
 
-**Try two offline exercises, one for repeat runs and another for missing publications.** Neither exercise makes network requests, generates images, schedules tasks or makes purchases, posts, submissions or sales. You can try it without an AI account.
+**Try duplicate prevention, publication checks and crash recovery offline.** All exercises run locally without network access, image generation, scheduling, paid actions or publication. You can try it without an AI account.
+
+## AIが一件、忘れたら / When the worker skips a destination
+
+「投稿する」を押したのに、開いたのは投稿メニューでした。別の場所にある同じ名前のボタンが、原稿を送る方だったのです。そこで、作業を始める前に掲載予定を固定し、**作業したAIとは別の処理**に、どこまで終わったかを確かめさせます。
+
+![掲載先ごとに確認済み、未着手、送信結果不明を分け、本人の停止を守る例](assets/delivery.png)
+
+ZIPを展開し、`supervise.mjs` のあるフォルダーで下の一行を実行してください。Node.js 22 を使います。架空の3媒体のうち、担当が真ん中の媒体でメニューを開いただけで「完了」と報告し、正常終了します。初回のログで `pass 2` に残るのは Example Board だけ。最後は `verified` です。同じコマンドをもう一度実行しても確定済みの記録は増えません。
+
+```sh
+node supervise.mjs menu
+```
+
+Two controls said “Post”. One opened a menu. Only the other submitted the work. In this **offline simulation**, an independent parent checks the original plan even if the worker exits successfully. Unzip the download, open a terminal in the folder containing `supervise.mjs` and run the command above with Node.js 22. On a fresh run, the worker opens a menu and reports success, but only Example Board remains on pass 2. Run again to see completed work stay untouched.
+
+| 引数 / Scenario | 観察すること / What to look for |
+| --- | --- |
+| `omit` | 担当が1件を丸ごと忘れても、残った1件を引き継ぐ / Recover a silently skipped task. |
+| `before` / `after` | 確定前／確定直後の異常終了。残りだけを処理 / Crash before or after submission. Only untouched steps run again. |
+| `hang` | 応答停止を検知して引き継ぐ / The parent times out a stuck worker and resumes. |
+| `unknown` | 結果不明は照合のみ。残りを進め、未完了で終了 / Check only, finish independent work, exit 1. |
+| `stop` | 本人が止めた例。再起動後も停止を維持 / Operator stop persists across restarts, exit 3. |
+
+各例の状態は `practice/delivery-引数/` に残ります。監視側も終了したら、次の起動時に記録を読み直します。外部への送信はありません。[照合方法と実運用への移し方](PUBLICATION.md)で、未確認の扱いと再開の限界を説明しています。
+
+Each scenario keeps its own files under `practice/delivery-<scenario>/`. If the supervisor exits too, run again to resume. Nothing is sent. See [verification and recovery](PUBLICATION.md) before adapting this example.
 
 ## ニュースが漫画になるまで / From news to a finished page
 

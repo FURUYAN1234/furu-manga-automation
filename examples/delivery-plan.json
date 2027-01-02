@@ -1,0 +1,37 @@
+{
+  "example": true,
+  "sendAllowed": false,
+  "work": "sample-serial-01",
+  "revision": "r2",
+  "kind": "serial",
+  "plans": {
+    "serial": [
+      "Example Comics",
+      "Example Board",
+      "Example Feed"
+    ]
+  },
+  "targets": {
+    "Example Comics": {
+      "account": "sample-author",
+      "audience": "public",
+      "urlPrefix": "https://comics.example.org/works/",
+      "imageCount": 4,
+      "url": "https://comics.example.org/works/sample-serial-01"
+    },
+    "Example Board": {
+      "account": "sample-author",
+      "audience": "public",
+      "urlPrefix": "https://board.example.net/posts/",
+      "imageCount": 4,
+      "url": "https://board.example.net/posts/sample-serial-01"
+    },
+    "Example Feed": {
+      "account": "sample-author",
+      "audience": "followers",
+      "urlPrefix": "https://feed.example.com/items/",
+      "imageCount": 1,
+      "url": "https://feed.example.com/items/sample-serial-01"
+    }
+  }
+}

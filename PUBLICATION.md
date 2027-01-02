@@ -35,3 +35,26 @@ node --test
 [架空の結果 / Sample results](examples/publication.json) と計画の差を表示します。照合済み1件、申請中1件、反映中1件、記録のない8件で `complete` は `false` です。引数なしでは架空の例だけを読みます。実際の照合には計画JSON、結果JSONの順に必ず2つ指定します。終了コード0は集計の成功です。実際のサイトや画像は検査しません。
 
 The sample has one verified destination, one pending review, one processing and eight missing. The report returns `complete: false`. With no arguments, both files are examples. For local records, supply both files in order, plan first and results second. Exit code zero means the report ran. This tool reads local JSON only and relies on your checks of the actual reader pages.
+
+## AIの終了報告と実際の結果を比べる / Check the evidence separately
+
+```sh
+node delivery-guard.mjs examples/delivery-plan.json examples/delivery-menu.json
+node delivery-guard.mjs examples/delivery-plan.json examples/delivery-ok.json
+node --test
+```
+
+最初の検査では、メニューを開いた記録とクリックだけの記録が残ります。終了コードは1です。次は架空の3件すべてに確定と読者確認の記録がそろい、0になります。読めないファイルや不正な入力形式は2です。従来の簡易検査も使えます。新しい検査は計画に作品と版を固定し、媒体ごとにアカウント、公開範囲、画像点数、既知の個別URLとその先頭部分を指定します。新規投稿でIDが事前に分からない場合は、受け付けたIDと掲載先の現物を別に照合してください。この例で想定する末尾のIDは英数字とハイフン、下線だけです。URLの形と記録内容を検査するので、実際のページの確認は別途必要です。
+
+1. 送信前に、依頼と照らして予定を保存します。媒体ごとに試行を一度だけ記録し、個別ページで照合した結果を別に残します。実際のサイトでは、フォームの中にある有効な確定ボタンを特定します。同名のメニュー、下書き、受付通知を公開の証拠に使いません。
+2. `supervise.mjs` の親は初回を含め最大3回、子の終了後に記録を読み直します。練習ではローカルのファイルが投稿先の役割を果たします。試行だけ残った場合は照合専用です。実運用で記録が欠けたときは、先に送信履歴と掲載先を調べ、未着手と確かめた工程だけを許可と期限の範囲内で引き継ぎます。
+3. 本人の停止・中止は自動復旧より優先します。例では作業フォルダーの `STOP` が次の操作を止めます。プログラムはこれを消しません。STOP.txt でも停止します。進行中の送信は取り消せないことがあるため、明示的な再開指示を受けてから現物を確認します。
+4. サンプルの記録先にはハードリンクを作れるローカルディスクを使ってください。親ごと停止した場合は、次に同じコマンドが起動したときに続きます。常駐や予約はしません。実運用では起動元にも未完了を返し、理由、担当、次の確認時刻、確認先を残します。審査や認証を待つ間に、他の許可済み作業を進めます。時間切れの投稿を後日まとめて送りません。
+
+The first audit exits 1 for a menu and a click. The second exits 0 for three complete fictional records. File or format errors exit 2. The stricter plan pins the work, revision, account, audience, image count and known individual HTTPS URL with its prefix per destination. For new posts, independently match the issued ID to the live page. The example accepts a single ID made of letters, digits, hyphens and underscores. Records cannot prove that a page exists. Check the actual reader view separately.
+
+Use a local filesystem with hard link support. The parent gives the local worker at most three runs, checking receipts after each. The local files stand in for a publisher. Claim each attempt before submission. An attempt without confirmation requires a read-only lookup. In production, verify actual history before treating absent records as untouched work. Resume only within the original authorization and time window. A persistent `STOP` takes precedence over retries. Never clear an operator stop automatically. Check any in-flight action after explicit permission to resume. If the parent also stops, the next invocation reads the same files. No scheduler is installed. Surface open items, their owner and the next check to the caller. Keep unrelated work moving during reviews or outages.
+
+操作履歴と掲載先の両方で、メニューを開いただけで送信していないと確定できた場合は、根拠を残す。元の指示で試行後の再操作が禁止されていれば再送しない。初回の確定操作がまだ許可され、期限内で、本人の停止指示もない場合に限り、その操作を一度だけ進める。
+
+If history and the destination both prove that only a menu opened, preserve that evidence. Make the first submission only once, while authorized and in time. Never override a no-retry rule or a user stop.

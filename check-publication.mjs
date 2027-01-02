@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Offline exercise only. Never upload, change an account, or fetch a URL.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export function reconcile(plan, record) {
@@ -35,7 +35,7 @@ export function reconcile(plan, record) {
     status, unexpected };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && (import.meta.main ?? (import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href))) {
   const read = file => JSON.parse(readFileSync(file, 'utf8'));
   const example = file => new URL('./examples/' + file + '.json', import.meta.url);
   const args = process.argv.slice(2);
